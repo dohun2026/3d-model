@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>건물 3D 모형</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efebe2,#15181b);--panel:light-dark(#fffdf8,#1e2226);--ink:light-dark(#1d2327,#e9ecee);--mute:light-dark(#5d666c,#a5adb3);--line:light-dark(#e2ddd2,#30363b);--acc:#e07b00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR','Malgun Gothic',system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 60px}h1{font-size:26px;margin:0 0 6px}.sub{color:var(--mute);margin:0 0 28px;font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;transition:transform .15s,box-shadow .15s}
+a.card:hover,a.card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 24px #0002;outline:none}
+.card b{display:block;font-size:17px;line-height:1.35}.card span{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+.card i{font-style:normal;display:inline-block;margin-top:12px;font-size:12.5px;color:var(--acc);font-weight:700}
+footer{margin-top:36px;color:var(--mute);font-size:12.5px}
+</style></head><body><main>
+<h1>건물 3D 모형</h1>
+<p class="sub">건물마다 비밀번호가 걸려 있습니다. 안내받은 비밀번호를 넣으면 볼 수 있습니다.</p>
+<div class="grid" id="list"></div>
+<footer>(주)유원구조진단건축사사무소</footer>
+</main>
+<script>
+// 건물 추가: 아래 목록에 한 줄 추가하고, 같은 이름의 잠금 페이지(html)를 저장소에 올리면 됩니다.
+const BUILDINGS=[
+  {file:'sarang.html', name:'주천면 사랑의 집', note:'영월 주천리 1458-33 · 정밀안전진단 2026'},
+];
+const el=document.getElementById('list');
+for(const b of BUILDINGS){ const a=document.createElement('a'); a.className='card'; a.href=b.file;
+  a.innerHTML=`<b>${b.name}</b><span>${b.note||''}</span><i>비밀번호 입력 후 보기 →</i>`; el.appendChild(a); }
+</script></body></html>
